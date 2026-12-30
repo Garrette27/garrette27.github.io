@@ -67,6 +67,6 @@ test('the PDF of the CV is one page and reads from top to bottom', { skip: !canR
   assert.equal(text.split('\f').length - 1, 1, 'pages')
   const order = ['Garrette Jayson Encomienda', 'Experience', 'Team Ridemax', 'Started it in April 2026', 'Quantrics', 'Earlier projects', 'Skills', 'Education', 'AMA Computer College']
     .map(part => text.indexOf(part))
-  assert.ok(!order.includes(-1), `missing from the PDF: ${order}`)
+  assert.ok(!order.includes(-1), `something is missing or broken up. This is what the PDF says:\n${text}`)
   assert.deepEqual(order, order.toSorted((a, b) => a - b))
 })

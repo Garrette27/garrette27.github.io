@@ -65,7 +65,7 @@ const canRead = existsSync(pdf) && spawnSync('pdftotext', ['-v']).status === 0
 test('the PDF of the CV is one page and reads from top to bottom', { skip: !canRead && !process.env.CI && 'needs print.sh and pdftotext' }, () => {
   const text = execFileSync('pdftotext', ['-raw', pdf, '-'], { encoding: 'utf8' })
   assert.equal(text.split('\f').length - 1, 1, 'pages')
-  const order = ['Garrette Jayson Encomienda', 'Experience', 'Team Ridemax', 'Started it in April 2026', 'Quantrics', 'Earlier projects', 'Skills', 'Education', 'AMA Computer College']
+  const order = ['Garrette Jayson Encomienda', 'Junior software engineer', 'Experience', 'Team Ridemax', 'Started it in April 2026', 'Quantrics', 'Earlier projects', 'Skills', 'Education', 'AMA Computer College']
     .map(part => text.indexOf(part))
   assert.ok(!order.includes(-1), `something is missing or broken up. This is what the PDF says:\n${text}`)
   assert.deepEqual(order, order.toSorted((a, b) => a - b))

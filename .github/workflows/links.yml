@@ -1,0 +1,23 @@
+# Apart from site.yml on purpose: after 60 days without a push GitHub switches off every workflow
+# that has a schedule, and publishing must never be switched off.
+name: Links
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * 1' # Monday morning in Manila
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm run build
+      - run: npm run links

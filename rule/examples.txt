@@ -1,0 +1,190 @@
+# The time card rule, written as examples a person in HR can read.
+#
+#   in, out   a punch, with the time the clock itself wrote down
+#   =         the card: the work day, the hours worked, and what a person still has to answer
+#
+# The rule:
+#   1. The same button pressed again within five minutes of the last press is one punch, and the
+#      first press counts. With the other button in between, it is a new punch.
+#   2. Punches are read by the time written on them, not by the order they arrived.
+#   3. A time-in is closed by the next punch, if that is a time-out no more than sixteen hours later.
+#   4. Hours belong to the day the work started. A time-in up to six hours after a time-out carries
+#      on the same work day.
+#   5. A punch left without its partner adds no hours. The card says what is missing and never
+#      guesses. A time-out without a time-in is shown on its own date.
+#
+# Every program in this folder has to give exactly these answers.
+
+# A normal day with a lunch break
+in  2026-03-02 08:00
+out 2026-03-02 12:00
+in  2026-03-02 13:00
+out 2026-03-02 17:00
+= 2026-03-02 8h00
+
+# The clock never heard "got it", so it sent everything twice
+in  2026-03-02 08:00
+in  2026-03-02 08:00
+out 2026-03-02 12:00
+out 2026-03-02 12:00
+in  2026-03-02 13:00
+in  2026-03-02 13:00
+out 2026-03-02 17:00
+out 2026-03-02 17:00
+= 2026-03-02 8h00
+
+# The punches arrived in the wrong order
+out 2026-03-02 17:00
+in  2026-03-02 13:00
+out 2026-03-02 12:00
+in  2026-03-02 08:00
+= 2026-03-02 8h00
+
+# The internet was down at noon, so the lunch punches came last
+in  2026-03-02 08:00
+out 2026-03-02 17:00
+out 2026-03-02 12:00
+in  2026-03-02 13:00
+= 2026-03-02 8h00
+
+# Not sure it worked, so the button was pressed again
+in  2026-03-02 08:00
+in  2026-03-02 08:02
+in  2026-03-02 08:05
+out 2026-03-02 17:00
+out 2026-03-02 17:03
+= 2026-03-02 9h00
+
+# Pressed again exactly five minutes later: still one punch
+in  2026-03-02 08:00
+in  2026-03-02 08:05
+out 2026-03-02 17:00
+= 2026-03-02 9h00
+
+# Six minutes later: a second time-in, and the first one was never closed
+in  2026-03-02 08:00
+in  2026-03-02 08:06
+out 2026-03-02 17:00
+= 2026-03-02 8h54, no time-out
+
+# Pressed three times, four minutes apart: still one punch
+in  2026-03-02 08:00
+in  2026-03-02 08:04
+in  2026-03-02 08:08
+out 2026-03-02 17:00
+= 2026-03-02 9h00
+
+# Pressed OUT by mistake, then IN again
+in  2026-03-02 08:00
+out 2026-03-02 08:01
+in  2026-03-02 08:02
+out 2026-03-02 17:00
+= 2026-03-02 8h59
+
+# Nobody timed out at the end of the day
+in  2026-03-02 08:00
+out 2026-03-02 12:00
+in  2026-03-02 13:00
+= 2026-03-02 4h00, no time-out
+
+# Nobody timed in after lunch
+in  2026-03-02 08:00
+out 2026-03-02 12:00
+out 2026-03-02 17:00
+= 2026-03-02 4h00, no time-in
+
+# No lunch punches on the way out, only on the way back
+in  2026-03-02 08:00
+in  2026-03-02 13:00
+out 2026-03-02 17:00
+= 2026-03-02 4h00, no time-out
+
+# Yesterday was left open. Today is still right
+in  2026-03-02 08:00
+in  2026-03-03 08:00
+out 2026-03-03 16:00
+= 2026-03-02 0h00, no time-out
+= 2026-03-03 8h00
+
+# One forgotten time-out and one forgotten time-in do not make a 28-hour shift
+in  2026-03-02 13:00
+out 2026-03-03 17:00
+= 2026-03-02 0h00, no time-out
+= 2026-03-03 0h00, no time-in
+
+# A single time-out
+out 2026-03-02 17:00
+= 2026-03-02 0h00, no time-in
+
+# Both ends forgotten on the same day
+out 2026-03-02 12:00
+in  2026-03-02 13:00
+= 2026-03-02 0h00, no time-in, no time-out
+
+# A night shift belongs to the day it started
+in  2026-03-02 22:00
+out 2026-03-03 06:00
+= 2026-03-02 8h00
+
+# A meal break after midnight does not start a new day
+in  2026-03-02 22:00
+out 2026-03-03 02:00
+in  2026-03-03 03:00
+out 2026-03-03 07:00
+= 2026-03-02 8h00
+
+# A night shift with no time-in after the meal break
+in  2026-03-02 22:00
+out 2026-03-03 02:00
+out 2026-03-03 07:00
+= 2026-03-02 4h00
+= 2026-03-03 0h00, no time-in
+
+# A night shift with no time-out before the meal break
+in  2026-03-02 22:00
+in  2026-03-03 01:00
+out 2026-03-03 06:00
+= 2026-03-02 0h00, no time-out
+= 2026-03-03 5h00
+
+# A break of exactly six hours: still the same work day
+in  2026-03-02 18:00
+out 2026-03-02 22:00
+in  2026-03-03 04:00
+out 2026-03-03 08:00
+= 2026-03-02 8h00
+
+# One minute longer, and a new work day starts
+in  2026-03-02 18:00
+out 2026-03-02 22:00
+in  2026-03-03 04:01
+out 2026-03-03 08:01
+= 2026-03-02 4h00
+= 2026-03-03 4h00
+
+# Out and in during the same minute, received the wrong way round
+in  2026-03-02 08:00
+in  2026-03-02 12:00
+out 2026-03-02 12:00
+out 2026-03-02 16:00
+= 2026-03-02 8h00
+
+# Sixteen hours is the longest shift it accepts
+in  2026-03-02 06:00
+out 2026-03-02 22:00
+= 2026-03-02 16h00
+
+# One minute more, and a person has to look
+in  2026-03-02 06:00
+out 2026-03-02 22:01
+= 2026-03-02 0h00, no time-in, no time-out
+
+# New Year's Eve
+in  2026-12-31 22:00
+out 2027-01-01 06:00
+= 2026-12-31 8h00
+
+# The night before a leap day
+in  2028-02-28 22:00
+out 2028-02-29 06:00
+= 2028-02-28 8h00

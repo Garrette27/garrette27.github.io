@@ -17,5 +17,5 @@ print() {
   [ -s "$file" ] || { cat "$log"; echo "Chrome did not make $file"; exit 1; }
   echo "made dist/$file"
 }
-print cv/garrette-encomienda-cv.pdf --no-pdf-header-footer --print-to-pdf="$PWD/cv/garrette-encomienda-cv.pdf" http://localhost:8123/cv/
+print cv/garrette-encomienda-cv.pdf --no-pdf-header-footer --print-to-pdf="$PWD/cv/garrette-encomienda-cv.pdf" http://localhost:8123/
 print social.png --window-size=1200,630 --screenshot="$PWD/social.png" http://localhost:8123/social.html

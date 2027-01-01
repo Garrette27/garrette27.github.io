@@ -1,6 +1,6 @@
 /**
- * Everything the site says about Garrette. The home page and the CV are both printed from this
- * file, so to change either one, change it here and nowhere else.
+ * Everything the CV says about Garrette. The page and its PDF are both printed from this file, so
+ * change it here and nowhere else.
  */
 import type { Trouble } from './clock.ts'
 
@@ -49,7 +49,7 @@ export const work = [
   {
     name: 'The company website and its editor',
     link: 'https://teamridemaxphilippines.com',
-    what: 'Team Ridemax Philippines imports and distributes car accessories. Staff build the pages of its website from blocks, preview them and publish them by themselves. They can also go back to an earlier version.',
+    what: 'Staff build the pages from blocks, preview them and publish them by themselves. They can also go back to an earlier version.',
     did: [
       'Started it in April 2026. Most of the code is my work, done with AI coding agents.',
       'A contact message sent twice is saved once. A product picked for a page can’t be deleted until it is taken off that page.',
@@ -84,28 +84,23 @@ export const work = [
   },
 ]
 
-/**
- * Earlier projects. `demo` is only for those that still run: see links.ts.
- * `siteOnly` keeps a project off the CV, which has to fit one page.
- */
-export const projects = [
-  { name: 'Telehealth video calls', what: 'Doctor and patient meet by video. An AI writes the summary afterwards.', tools: 'Next.js, LiveKit, Firebase', demo: 'https://livekit-frontend-tau.vercel.app' },
+/** `demo` is only for projects that still run: see links.ts. Each one has a demo, its code, or neither. */
+export const projects: { name: string; what: string; tools: string; demo?: string; code?: string }[] = [
+  { name: 'Time clock', what: 'Break it, and see which way of counting hours survives. One rule in six languages.', tools: 'TypeScript, SQL, Java, C#, Python, PHP', demo: `${SITE}clock/`, code: SOURCE },
+  { name: 'Telehealth video calls', what: 'Doctor and patient meet by video. An AI writes the summary.', tools: 'Next.js, LiveKit, Firebase', demo: 'https://livekit-frontend-tau.vercel.app' },
   { name: 'Coding practice platform', what: 'Short exercises that run your code and check the answer.', tools: 'Next.js, Supabase, Judge0', code: 'https://github.com/Garrette27/stack.dev' },
-  { name: 'Car inventory', what: 'A React front end on a Java API with sign-in.', tools: 'React, Java, Spring Boot', code: 'https://github.com/Garrette27/CarProject', demo: 'https://comforting-truffle-0c5b64.netlify.app' },
-  { name: 'Expense tracker', what: 'Spending on a calendar, tested with RSpec.', tools: 'React, Ruby on Rails, MySQL' },
-  { name: 'Blog', what: 'Sign in, write, edit, delete.', tools: 'React, Express, MongoDB', demo: 'https://full-stack-blog-app-ten.vercel.app', siteOnly: true },
-  { name: 'Blog with Redux', what: 'The same, with pictures and page numbers.', tools: 'React, Redux, Supabase', code: 'https://github.com/Garrette27/fullstack-blog-redux', siteOnly: true },
+  { name: 'Car inventory', what: 'A React front end on a Java API with sign-in.', tools: 'React, Java, Spring Boot', demo: 'https://comforting-truffle-0c5b64.netlify.app', code: 'https://github.com/Garrette27/CarProject' },
+  { name: 'Blog', what: 'Sign in, write, edit, delete.', tools: 'React, Express, MongoDB', demo: 'https://full-stack-blog-app-ten.vercel.app' },
+  { name: 'Blog with Redux', what: 'The same, with pictures and page numbers.', tools: 'React, Redux, Supabase', code: 'https://github.com/Garrette27/fullstack-blog-redux' },
   { name: 'Blog for phones', what: 'The same, as an app.', tools: 'Flutter, Riverpod, Supabase', code: 'https://github.com/Garrette27/blog-app-flutter' },
   { name: 'World cities', what: 'Built by following a book, to learn both frameworks.', tools: 'Angular, ASP.NET Core', code: 'https://github.com/Garrette27/worldcities-app' },
+  { name: 'Expense tracker', what: 'Spending on a calendar, tested with RSpec.', tools: 'React, Ruby on Rails, MySQL' },
 ]
 
 export const skills = [
   { where: 'At work', what: 'TypeScript, React, Next.js, Python, Django, SQL (PostgreSQL, MySQL), Docker, AWS, GitHub Actions, Git, AI coding agents' },
   { where: 'In projects', what: 'Node.js, Express, PHP, Java, Spring Boot, C#, ASP.NET Core, Angular, Ruby on Rails, Dart, Flutter, MongoDB, Firebase, Supabase' },
 ]
-
-/** Every framework above. The page counts them, and says that the oldest (Ruby on Rails) is from 2004. */
-export const frameworks = ['React', 'Next.js', 'Django', 'Express', 'Spring Boot', 'ASP.NET Core', 'Angular', 'Ruby on Rails', 'Flutter']
 
 /** What each trouble on the time clock teaches, its name in the textbooks, and where it is used at work. */
 export const lessons: { trouble: Trouble; happens: string; rule: string; term: string; atWork: string }[] = [
@@ -134,16 +129,4 @@ export const lessons: { trouble: Trouble; happens: string; rule: string; term: s
     rule: 'Keep the facts. Work out the rest.', term: 'derived state',
     atWork: 'Punches are kept separately from the working days, so a lost day can be worked out again from them.',
   },
-]
-
-/** The two racks beside the clock. `source` is where the dates can be checked. */
-export const stillIn = [
-  { name: 'SQL', since: 'May 1974', note: 'How I ask a database a question, whatever sits on top of it.', source: 'https://dblp.uni-trier.de/rec/conf/sigmod/ChamberlinB74.html' },
-  { name: 'TCP', since: 'May 1974', note: 'Keep sending until the other side says it arrived.', source: 'https://www.cs.princeton.edu/courses/archive/fall08/cos561/papers/cerf74.pdf' },
-  { name: 'The Labor Code of the Philippines', since: 'May 1974', note: 'Hours of work, overtime and rest days.', source: 'https://lawphil.net/statutes/presdecs/pd1974/pd_442_1974.html' },
-]
-export const timedOut = [
-  { name: 'Silverlight', from: 'Sep 2007', to: 'Oct 2021', source: 'https://support.microsoft.com/en-us/kb/4513807' },
-  { name: 'AngularJS', from: 'Oct 2010', to: 'Dec 2021', source: 'https://blog.angular.io/discontinued-long-term-support-for-angularjs-cc066b82e65a' },
-  { name: 'Create React App', from: 'Jul 2016', to: 'Feb 2025', source: 'https://react.dev/blog/2025/02/14/sunsetting-create-react-app' },
 ]

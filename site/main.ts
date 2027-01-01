@@ -1,4 +1,4 @@
-/** Brings the home page to life. Everything it changes was already drawn by the build. */
+/** Brings the time clock to life. Everything it changes was already drawn by the build. */
 import { cards, summary } from './cards.ts'
 import { TROUBLES, type Trouble } from './clock.ts'
 import { workOut } from './own-day.ts'

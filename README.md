@@ -1,11 +1,10 @@
 # garrette27.github.io
 
-The personal site and CV of Garrette Jayson Encomienda: https://garrette27.github.io
+The CV of Garrette Jayson Encomienda, on one page: https://garrette27.github.io
 
-*Frameworks time out. Principles stay in.*
-
-A time clock you can break, two systems that go through the same bad day, and one rule written in six
-languages that all have to agree. TypeScript, no framework, no packages in the page, no trackers.
+It also holds one of the projects on that page, [a time clock you can break](https://garrette27.github.io/clock/):
+two systems go through the same bad day, and one rule is written in six languages that all have to
+agree. TypeScript, no framework, no packages in the page, no trackers.
 
 ## Run it
 
@@ -32,7 +31,7 @@ Every build empties `dist/`, so on your own machine the PDF link works only afte
 
 | To change | Open |
 | --- | --- |
-| Anything the site or the CV says about me | `site/facts.ts`, once, for both |
+| Anything the CV says about me | `site/facts.ts`, once, for the page and the PDF |
 | The words and order of the pages | `site/pages.ts` |
 | The look | `site/style.css` |
 | What the clock can do wrong | `site/clock.ts` |

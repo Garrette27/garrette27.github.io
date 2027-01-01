@@ -32,8 +32,8 @@ ul, ol { list-style: none }
 a { color: var(--stamp); text-underline-offset: .18em; text-decoration-thickness: .08em }
 a:hover { text-decoration-thickness: .16em }
 :focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px }
-h1, h2, h3, .brand { font-stretch: 62%; font-weight: 800; line-height: .95; text-wrap: balance }
-h2 { font-size: clamp(2.5rem, 7vw, 4.5rem) }
+h1, h2, h3 { font-stretch: 62%; font-weight: 800; line-height: .95; text-wrap: balance }
+h1, h2 { font-size: clamp(2.5rem, 7vw, 4.5rem) }
 h3 { font-size: 1.75rem; line-height: 1.05 }
 p { max-width: 64ch; text-wrap: pretty }
 
@@ -56,48 +56,9 @@ section { padding-block: clamp(3.5rem, 9vw, 6.5rem) }
 .top a:hover { text-decoration: underline }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem }
 .top nav a { padding-block: .5rem }
-.brand { font-size: 1.5rem }
 
 /* The card itself */
 .sheet { container-type: inline-size; padding: clamp(1.25rem, 4vw, 3rem); background: var(--card); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%) }
-.hero { --cut: clamp(2rem, 5vw, 4rem); padding-top: .5rem }
-.form-name { color: var(--print); font-size: .8125rem; font-weight: 600 }
-.hero h1 { margin-top: .5rem; font-size: min(14.6cqi, 9.75rem); line-height: .82; text-transform: uppercase }
-.hero h1 span { display: block }
-.fields { display: grid; grid-template-columns: repeat(4, auto); margin-top: clamp(1.5rem, 4cqi, 2.5rem); border-block: 2px solid var(--line) }
-.fields div { padding: .625rem 1rem .75rem }
-.fields div:first-child { padding-left: 0 }
-.fields div + div { border-left: 2px solid var(--line) }
-.fields dd { font-weight: 600; line-height: 1.3 }
-.say { display: grid; gap: 1.25rem; align-content: start }
-.lead { font-size: clamp(1.5rem, 7vw, 2.375rem); font-weight: 700; line-height: 1.1; letter-spacing: -.01em }
-.hero .sheet { display: grid; grid-template-columns: minmax(0, 1fr) }
-.jobs { width: 100%; border-collapse: collapse }
-.jobs caption { padding-bottom: .5rem }
-.jobs th, .jobs td { padding: .625rem .75rem .625rem 0; border-top: 2px solid var(--line); text-align: left; vertical-align: top }
-.jobs thead th { padding-block: .375rem }
-.jobs td, .jobs th:not(:first-child) { padding-left: .75rem; border-left: 2px solid var(--line) }
-.jobs td:last-child, .jobs th:last-child:not(:first-child) { padding-right: 0 }
-.jobs tbody th { font-weight: 400; line-height: 1.35 }
-.jobs tbody strong, .earlier tbody strong { display: block; font-weight: 700 }
-.jobs tbody span:not(.stamp) { font-size: .9375rem }
-.still { color: var(--print); font-weight: 600; white-space: nowrap }
-.say, .jobs { margin-top: clamp(1.5rem, 4cqi, 2.5rem) }
-@media (min-width: 60rem) {
-  .hero .sheet { grid-template-columns: 5fr 6fr; column-gap: 3rem }
-  .hero .form-name, .hero h1, .hero .fields { grid-column: 1 / -1 }
-}
-@media (max-width: 40rem) {
-  .fields { grid-template-columns: 1fr 1fr }
-  .fields div:nth-child(odd) { padding-left: 0; border-left: 0 }
-  .fields div:nth-child(n + 3) { border-top: 2px solid var(--line) }
-  .jobs .stamp { font-size: 1.375rem }
-}
-@media (max-width: 24rem) {
-  .jobs td, .jobs th:not(:first-child) { padding-inline: .375rem }
-  .jobs .stamp { font-size: 1.1875rem }
-}
-
 /* The time clock */
 .clock { background: var(--band); color: var(--band-ink) }
 .clock a, .clock .label, .clock legend { color: var(--band-print) }
@@ -164,20 +125,6 @@ legend { padding: 0 0 .25rem }
 }
 @keyframes press { from { opacity: 0; scale: 1.25 } }
 
-/* The two racks */
-.pair { display: grid; gap: 2rem; margin-top: 2.5rem }
-.rack { padding: 1.25rem; border-radius: .5rem; background: var(--rack-dark) }
-.rack h3 { font: 700 3rem/1 Handjet, monospace; text-transform: uppercase; color: var(--print) }
-.rack li { margin-top: .75rem; padding: .875rem 1.25rem; border-bottom: .625rem solid var(--slot); background: var(--card); clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 0 100%) }
-.rack li a { display: block; color: inherit; font-size: 1.625rem; font-stretch: 62%; font-weight: 800; line-height: 1.1 }
-.rack li .stamp { margin-top: .375rem }
-.rack li p { font-size: .9375rem }
-.rack .stamp i { font-style: normal; opacity: .75 }
-.out h3, .out .stamp { color: var(--late) }
-.out li { background: var(--card-old); color: var(--faded) }
-.out > p { margin-top: 1.25rem }
-@media (min-width: 48rem) { .pair { grid-template-columns: 1fr 1fr } }
-
 /* One rule, many languages */
 .one-rule { background: var(--card) }
 code, pre, textarea, output { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace }
@@ -205,68 +152,42 @@ textarea { border-color: var(--ink); resize: vertical }
 output { background: var(--tint) }
 @media (min-width: 48rem) { .own-day { grid-template-columns: 1fr 1fr } }
 
-/* Work */
-.work article { display: grid; gap: .75rem 3rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--ink) }
-.tools { margin-top: .5rem; color: var(--faded); font-size: .9375rem }
-.work article > div:first-child p:last-child:not(.tools) { margin-top: .5rem }
-/* Real list marks. A positioned one would push every bullet to the end of the text inside the PDF. */
-.work ul, .cv ul { padding-left: 1.125rem; list-style: '–  ' }
-.work li { margin-top: .5rem }
-.work li::marker, .cv li::marker { color: var(--stamp); font-weight: 700 }
-.earlier table { width: 100%; margin-top: 2rem; border-collapse: collapse }
-.earlier th, .earlier td { padding: .75rem 1.5rem .75rem 0; border-top: 2px solid var(--line); text-align: left; vertical-align: top }
-.earlier tbody th { font-weight: 400 }
-.earlier thead th { border: 0 }
-.earlier td a { margin-right: .75rem }
-.earlier { padding-top: 0 }
-@media (min-width: 60rem) { .work article { grid-template-columns: 5fr 7fr } }
-@media (max-width: 40rem) {
-  .earlier thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  .earlier tr { display: block; padding-block: .75rem; border-top: 2px solid var(--line) }
-  .earlier tbody th, .earlier td { display: block; padding: .125rem 0; border: 0 }
-  .earlier td:nth-child(2) { color: var(--faded); font-size: .9375rem }
-}
-
-/* How the page is built, and how to reach Garrette */
-.this-page { background: var(--enamel); color: var(--enamel-ink) }
-.this-page a { color: inherit }
-.this-page :focus-visible { outline-color: var(--enamel-ink) }
-.this-page dl { display: grid; gap: 2rem; margin-block: 2.5rem 2rem }
-.this-page dt { color: inherit; font-size: 1.5rem; font-stretch: 62%; font-weight: 800; line-height: 1.1 }
-.this-page dd { margin-top: .5rem; max-width: 46ch }
-@media (min-width: 60rem) { .this-page dl { grid-template-columns: repeat(3, 1fr); gap: 3rem } }
-.contact > * + * { margin-top: 1.25rem }
-.email { font-size: clamp(1.75rem, 7vw, 4.25rem); font-stretch: 62%; font-weight: 800; line-height: 1; overflow-wrap: anywhere }
+/* The page for an address that does not exist */
 .missing { padding-block: 15vh }
 .missing h1 { font-size: min(13cqi, 6rem) }
 .missing p { margin-top: 1.25rem }
 
-/* The CV: a sheet of paper on screen, and exactly that in print */
-.cv-links { display: flex; justify-content: space-between; gap: 1rem; width: min(100% - 2.5rem, 50rem); margin: 1.25rem auto }
-.cv { width: min(100% - 1.5rem, 50rem); margin: 0 auto 4rem; padding: clamp(1.25rem, 5vw, 3.5rem); background: var(--card); font-size: 1rem; line-height: 1.45 }
+/* The CV: a card on screen, a plain sheet in print */
+.cv { --cut: 2.5rem; width: min(100% - 1.5rem, 78rem); margin: 1.5rem auto; padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--card); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); font-size: .9375rem; line-height: 1.42 }
 .cv h1, .cv h2 { word-spacing: .14em } /* narrow spaces get lost when software reads the PDF */
-.cv h1 { font-size: 2.75rem }
-.cv h2 { margin-top: 1.5rem; padding-bottom: .25rem; border-bottom: 2px solid var(--line); color: var(--print); font-size: 1.375rem }
+.cv h1 { padding-right: var(--cut); font-size: clamp(2.5rem, 6vw, 4rem) }
+.cv h2 { margin-top: 1.25rem; padding-bottom: .25rem; border-bottom: 2px solid var(--line); color: var(--print); font-size: 1.375rem }
 .cv section { padding: 0 }
-.cv h3, .cv h4 { font-size: 1.0625rem; font-stretch: 100%; font-weight: 700; line-height: 1.3; text-wrap: wrap }
-.cv h3 { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; margin-top: .875rem }
-.cv h4 { margin-top: .625rem; font-size: 1rem; font-weight: 600 }
-.cv .when { font-weight: 400; white-space: nowrap }
+.cv h3, .cv h4 { font-size: 1rem; font-stretch: 100%; font-weight: 700; line-height: 1.3; text-wrap: wrap }
+.cv h3 { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; margin-top: .75rem }
+.cv h4 { margin-top: .5rem; font-size: .9375rem; font-weight: 600 }
+.cv .when { color: var(--stamp); font: 600 1.375rem/1 Handjet, monospace; text-transform: uppercase; white-space: nowrap }
 .cv p, .cv dd { max-width: none }
-.cv header p { margin-top: .25rem }
-.cv header + p { margin-top: 1rem }
-.cv li { margin-top: .125rem }
-.cv .projects { margin-top: .5rem }
-.cv dl div { display: grid; grid-template-columns: 14rem 1fr; gap: 0 1rem; margin-top: .5rem }
+.cv header p { margin-top: .375rem; font-size: 1rem }
+/* Real list marks. A positioned one would push every bullet to the end of the text inside the PDF. */
+.cv ul { padding-left: 1.125rem; list-style: '–  ' }
+.cv li::marker { color: var(--stamp); font-weight: 700 }
+.cv .tools { color: var(--faded) }
+.cv .projects { padding: 0; list-style: none }
+.cv .projects li { margin-top: .4rem }
+.cv .projects a { margin-right: .375rem; font-weight: 600 }
+.cv dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1rem; margin-top: .375rem }
+.cv .skills div { grid-template-columns: 5.5rem 1fr }
 .cv dt { color: inherit; font-size: inherit }
-@media (max-width: 40rem) { .cv h3, .cv dl div { grid-template-columns: 1fr } .cv li a { overflow-wrap: anywhere } }
+.on-paper { display: none }
+@media (min-width: 62rem) { .cv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem } .cv header { grid-column: 1 / -1 } }
+@media (max-width: 40rem) { .cv h3, .cv dl div, .cv .skills div { grid-template-columns: 1fr } }
 
 /* The picture for shared links */
 .social { display: grid; width: 1200px; height: 630px; padding: 48px; overflow: hidden }
 .social .sheet { --cut: 72px; display: grid; align-content: space-between; padding: 44px 48px }
 .social h1 { font-size: 146px; line-height: .84; text-transform: uppercase }
 .social h1 span { display: block }
-.social .lead { font-size: 50px }
 .social .stamps { display: flex; align-items: center; gap: 20px; max-width: none; font-size: 28px }
 .social .stamp { padding: 4px 14px 6px; border: 4px solid; border-radius: 4px; font-size: 44px; rotate: -3deg }
 
@@ -275,17 +196,21 @@ output { background: var(--tint) }
 
 @page { size: A4; margin: 11mm 15mm }
 @media print {
-  :root { --card: #fff; --card-old: #fff; --tint: #fff; --rack: #fff; --line: #8db79a; --print: #1e6b47; --ink: #111; --faded: #444; --stamp: #26208a; color-scheme: light }
+  :root { --card: #fff; --rack: #fff; --line: #8db79a; --print: #1e6b47; --ink: #111; --faded: #444; --stamp: #26208a; color-scheme: light }
   body { background: #fff }
-  .cv-links, .skip, .top { display: none }
-  .cv { width: auto; margin: 0; padding: 0; font-size: 9.5pt; line-height: 1.3; word-spacing: .1em } /* wider, for the same reason as in .cv h1 */
-  .cv h1 { font-size: 25pt }
-  .cv h2 { margin-top: 8pt; padding-bottom: 1pt; border-width: 1pt; font-size: 13pt; break-after: avoid }
-  .cv h3, .cv h4 { font-size: 10pt; break-after: avoid }
-  .cv h4 { font-size: 9.5pt }
-  .cv h3 { margin-top: 5pt } .cv h4 { margin-top: 3.5pt } .cv li { margin-top: .5pt } .cv dl div { grid-template-columns: 11.5rem 1fr; margin-top: 2pt }
-  .cv .projects { margin-top: 3pt }
-  .cv header p { margin-top: 1pt } .cv header + p { margin-top: 5pt }
+  .skip, .on-screen { display: none }
+  .on-paper { display: inline }
+  .cv { display: block; width: auto; margin: 0; padding: 0; clip-path: none; font-size: 9pt; line-height: 1.28; word-spacing: .1em } /* wider, for the same reason as in .cv h1 */
+  .cv h1 { font-size: 24pt }
+  .cv h2 { margin-top: 7pt; padding-bottom: 1pt; border-width: 1pt; font-size: 12.5pt; break-after: avoid }
+  .cv h3, .cv h4 { font-size: 9.5pt; break-after: avoid }
+  .cv h4 { font-size: 9pt }
+  .cv h3 { grid-template-columns: 1fr auto; margin-top: 4pt } .cv h4 { margin-top: 3pt }
+  .cv .when { color: inherit; font: inherit; font-weight: 400; text-transform: none }
+  .cv header p { margin-top: 1pt; font-size: 9.5pt }
+  .cv .projects li { margin-top: 2pt }
+  .cv .projects a { display: inline-block; font-weight: 400 } /* an address broken over two lines cannot be copied */
+  .cv dl div { grid-template-columns: 11rem 1fr; margin-top: 2pt } .cv .skills div { grid-template-columns: 5.5rem 1fr }
   .cv li, .cv section > p { break-inside: avoid }
   .cv a { color: inherit; text-decoration: none }
 }

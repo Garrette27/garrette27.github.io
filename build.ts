@@ -3,10 +3,10 @@
  * Run it with `npm run build`. It needs Node and nothing else, and it empties dist/ first. The PDF of
  * the CV and the picture for shared links are printed from the result by print.sh.
  */
-import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { dirname, join } from 'node:path'
-import { cv, home, missing, social, type Program } from './site/pages.ts'
+import { clock, cv, missing, moved, social, type Program } from './site/pages.ts'
 
 const OUT = join(import.meta.dirname, 'dist')
 const here = (path: string) => join(import.meta.dirname, path)
@@ -30,12 +30,9 @@ for (const script of SCRIPTS) {
 const programs: Program[] = Object.entries(PROGRAMS).map(([language, file]) => ({ language, file, source: read(`rule/${file}`) }))
 const examples = programs[0].source.match(/^# .+\n(?=in|out)/gm)!.length
 
-// The page states its own size, so it is drawn once to be weighed and once more to be kept.
-const loaded = [...SCRIPTS.map(script => `${script}.js`), 'style.css', 'fonts/archivo.woff2', 'fonts/handjet.woff2']
-  .reduce((bytes, file) => bytes + statSync(join(OUT, file)).size, 0)
-const draw = (kilobytes: number) => home(programs, { examples, kilobytes })
-write('index.html', draw(Math.round((loaded + Buffer.byteLength(draw(100))) / 1000)))
-write('cv/index.html', cv())
+write('index.html', cv())
+write('clock/index.html', clock(programs, examples))
+write('cv/index.html', moved())
 write('404.html', missing())
 write('social.html', social())
 

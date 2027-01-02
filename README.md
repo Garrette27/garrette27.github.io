@@ -82,7 +82,17 @@ the same sheet.
 | What the clock can do wrong | `site/clock.ts` |
 | The time card rule | `rule/examples.txt` first, then every program in `rule/` until they agree |
 
-Push to `main` and it is live in a few minutes, but only if every check passes.
+Push to `main` and it is live in about a minute, but only if every check passes. A browser that has
+just seen the page may show the old one for up to 10 minutes. Reload with Ctrl+Shift+R.
+
+**From a phone or someone else's computer:** open `site/facts.ts` on github.com, press the pencil,
+change the words and commit to `main`. The same checks run, and the PDF is printed again.
+
+**Something is wrong on the live page:**
+
+1. If the last change did it, take that change back first: `git revert HEAD`, then push.
+2. If it was always wrong, write a test that fails because of it. See it fail.
+3. Make the smallest change that makes it pass, run `npm run pdf` and `npm test`, then push.
 
 Found a wrong answer? Add that day to `rule/examples.txt` with the right answer. Every program that
 gets it wrong fails until it is fixed, and from then on none of them can get it wrong again.

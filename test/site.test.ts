@@ -4,6 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, globSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
+import { education, jobs, person, projects } from '../site/facts.ts'
 import { html } from '../site/html.ts'
 
 const dist = join(import.meta.dirname, '../dist')
@@ -71,14 +72,22 @@ test('every page has a language, a title, a description and one main heading', (
   }
 })
 
-// Software that screens CVs reads the text inside the PDF, which can come out in another order than it looks.
 const pdf = join(dist, PRINTED[0])
+test('the PDF of the CV is one page', { skip: !existsSync(pdf) && !process.env.CI && 'needs npm run pdf' }, () => {
+  const sheets = readFileSync(pdf, 'latin1').match(/\/Type\s*\/Page\b/g)?.length
+  assert.equal(sheets, 1, 'The CV no longer fits on one page. Shorten something in site/facts.ts')
+})
+
+// Software that screens CVs reads the text inside the PDF, which can come out in another order than it looks.
 const canRead = existsSync(pdf) && spawnSync('pdftotext', ['-v']).status === 0
-test('the PDF of the CV is one page and reads from top to bottom', { skip: !canRead && !process.env.CI && 'needs print.sh and pdftotext' }, () => {
-  const text = execFileSync('pdftotext', ['-raw', pdf, '-'], { encoding: 'utf8' })
-  assert.equal(text.split('\f').length - 1, 1, 'pages')
-  const order = ['Garrette Jayson Encomienda', 'Junior software engineer', 'Experience', 'Team Ridemax', 'Started it in April 2026', 'Quantrics', 'Projects', 'Time clock.', 'Skills', 'Education', 'AMA Computer College']
-    .map(part => text.indexOf(part))
-  assert.ok(!order.includes(-1), `something is missing or broken up. This is what the PDF says:\n${text}`)
-  assert.deepEqual(order, order.toSorted((a, b) => a - b))
+test('the PDF of the CV reads from top to bottom', { skip: !canRead && !process.env.CI && 'needs npm run pdf and pdftotext' }, () => {
+  const text = execFileSync('pdftotext', ['-raw', pdf, '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ')
+  // The words come from facts.ts, so changing the CV never means changing this test.
+  const order = [person.name, person.position, 'Experience', ...jobs.map(job => job.where), 'Projects', projects[0].name, 'Skills', 'Education', education[0].where]
+  let from = 0
+  for (const part of order) {
+    const at = text.indexOf(part, from)
+    assert.notEqual(at, -1, `"${part}" is missing, broken up or in the wrong place. This is what the PDF says:\n${text}`)
+    from = at + part.length
+  }
 })

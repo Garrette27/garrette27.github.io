@@ -28,7 +28,7 @@ is no framework, no package in the page and no tracker. The rules for working on
    ![A red door, half open](pictures/red-door.jpg)
    ```
 
-3. Look at it with `npm start`, at http://localhost:8000/blog/.
+3. Look at it with `npm start`, at http://localhost:4321/blog/.
 4. Commit and push. It is live in a few minutes.
 
 You can also do all of this on github.com, from a phone: open `blog/`, then Add file > Create new file.
@@ -46,22 +46,29 @@ that says so, so that links to it still lead somewhere.
 You need Node 24 or newer, and Python 3 for the small web server.
 
 ```sh
+nvm use          # picks the right Node, if you have nvm. An older one cannot build this
 npm install      # only the type checker
-npm run build    # writes the site to dist/
-npm test         # the rule, the clock and the finished pages
-npm start        # builds, then serves http://localhost:8000
+npm start        # http://localhost:4321, built again every time you save a file. Stop it with Ctrl+C
+npm run build    # writes the site to dist/ once
+npm test         # the rule, the clock, the blog and the finished pages
 ```
 
 These need more tools. GitHub runs them too.
 
 ```sh
 npm run languages   # Python, PHP, Java and C# against the same examples
-sh print.sh         # Chrome prints the CV as a PDF and the picture for shared links
+npm run pdf         # Chrome prints the CV as a PDF and the picture for shared links
 npm run links       # is every outside link still there?
-npm run kept        # is every address that is live now still in dist/? Run print.sh first
+npm run kept        # is every address that is live now still in dist/? Run npm run pdf first
 ```
 
-Every build empties `dist/`, so on your own machine the PDF link works only after `sh print.sh`.
+Every build empties `dist/`, so on your own machine the PDF link works only after `npm run pdf`.
+
+## The CV as a file
+
+The first page has a Download PDF link: one A4 page, with text that software can read. GitHub prints
+it again on every push, so it always says what the page says. Printing the page from a browser gives
+the same sheet.
 
 ## Change it
 

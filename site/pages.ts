@@ -21,7 +21,7 @@ export function cv(): string {
   <header>
     <h1>${person.name}</h1>
     <p>${person.position} · ${person.place}</p>
-    <p><a href="mailto:${person.email}">${person.email}</a> · ${address(person.github)}<span class="on-paper"> · ${address(SITE)}</span><span class="on-screen"> · <a href="${PDF}">Save as PDF</a> · <a href="blog/">Blog</a></span></p>
+    <p><a href="mailto:${person.email}">${person.email}</a> · ${address(person.github)}<span class="on-paper"> · ${address(SITE)}</span><span class="on-screen"> · <a href="${PDF}" download>Download PDF</a> · <a href="blog/">Blog</a></span></p>
   </header>
 
   <div class="column">

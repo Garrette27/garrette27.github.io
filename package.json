@@ -5,7 +5,8 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node --disable-warning=ExperimentalWarning build.ts",
-    "start": "npm run build && python3 -m http.server --directory dist 8000",
+    "start": "python3 -m http.server --directory dist 4321 & trap 'kill $!' EXIT INT TERM; node --watch-path=site --watch-path=blog --watch-path=rule --disable-warning=ExperimentalWarning build.ts",
+    "pdf": "npm run build && sh print.sh",
     "test": "node --test \"test/*.test.ts\"",
     "types": "tsc",
     "languages": "sh rule/check.sh",

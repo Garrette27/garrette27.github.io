@@ -26,6 +26,7 @@ readable, and its address stays the same.
 - The address of a page is its identity. It never changes and is never used again for something else.
 - No database, no login and no server. Anything that needs one belongs on another site.
 - Nothing in the finished pages comes from another company, and everything can be read without JavaScript.
+- Nothing that has to be paid for, now or later. What stops working when a bill is missed does not last.
 - No new package without a strong reason. Today there are two, both only for checking types.
 
 ## Pictures
@@ -45,7 +46,7 @@ readable, and its address stays the same.
 
 - Nothing unused goes in: every function is called by the site, not only by its test.
 - Tests check what the code does, not how its text reads.
-- All of these pass: `npm run types`, `npm run build`, `sh print.sh`, `npm test`, `npm run languages`,
+- All of these pass: `npm run types`, `npm run pdf`, `npm test`, `npm run languages`,
   `npm run kept`. For a change to the look, open it in a real browser too: wide, narrow, dark and printed.
 - Commit to `main` with a message that says what changed, without AI credit lines. Then push. Never
   force a push.

@@ -86,7 +86,8 @@ export const work = [
 
 /** `demo` is only for projects that still run: see links.ts. Each one has a demo, its code, or neither. */
 export const projects: { name: string; what: string; tools: string; demo?: string; code?: string }[] = [
-  { name: 'Time clock', what: 'Break it, and see which way of counting hours survives. One rule in six languages.', tools: 'TypeScript, SQL, Java, C#, Python, PHP', demo: `${SITE}clock/`, code: SOURCE },
+  { name: 'Time clock', what: 'Break it, and see which way of counting hours survives. One rule in six languages.', tools: 'TypeScript, SQL, Java, C#, Python, PHP', demo: `${SITE}clock/`, code: `${SOURCE}/tree/main/rule` },
+  { name: 'This site', what: 'One page, a blog in plain text, and a PDF it prints of itself. Every change is tested before it goes live.', tools: 'TypeScript, GitHub Actions', code: SOURCE },
   { name: 'Telehealth video calls', what: 'Doctor and patient meet by video. An AI writes the summary.', tools: 'Next.js, LiveKit, Firebase', demo: 'https://livekit-frontend-tau.vercel.app' },
   { name: 'Coding practice platform', what: 'Short exercises that run your code and check the answer.', tools: 'Next.js, Supabase, Judge0', code: 'https://github.com/Garrette27/stack.dev' },
   { name: 'Car inventory', what: 'A React front end on a Java API with sign-in.', tools: 'React, Java, Spring Boot', demo: 'https://comforting-truffle-0c5b64.netlify.app', code: 'https://github.com/Garrette27/CarProject' },

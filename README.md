@@ -4,7 +4,42 @@ The CV of Garrette Jayson Encomienda, on one page: https://garrette27.github.io
 
 It also holds one of the projects on that page, [a time clock you can break](https://garrette27.github.io/clock/):
 two systems go through the same bad day, and one rule is written in six languages that all have to
-agree. TypeScript, no framework, no packages in the page, no trackers.
+agree. And [a blog](https://garrette27.github.io/blog/) that is [meant to last a hundred years](HUNDRED-YEARS.md).
+
+It is written in TypeScript, which the build turns into plain HTML, CSS and a little JavaScript. There
+is no framework, no package in the page and no tracker. The rules for working on it are in [AGENTS.md](AGENTS.md).
+
+## Write a post
+
+1. Make a file in `blog/` named with the day and a few words, like `2027-03-14-what-i-learned.md`. The
+   words become the address, so choose ones you can keep.
+2. Write. The first line is the title and the first paragraph is the summary in the list.
+
+   ```md
+   # What I learned
+
+   One paragraph that says what this is about.
+
+   ## A heading
+
+   - **bold**, *italic*, `code` and [a link](https://example.com)
+   - [another post](2027-01-02-a-page-meant-to-last.md)
+
+   ![A red door, half open](pictures/red-door.jpg)
+   ```
+
+3. Look at it with `npm start`, at http://localhost:8000/blog/.
+4. Commit and push. It is live in a few minutes.
+
+You can also do all of this on github.com, from a phone: open `blog/`, then Add file > Create new file.
+
+There are no drafts. A post is public as soon as it is pushed, and git remembers every version of it.
+
+Photos from a phone carry hidden notes, often with the place. Remove them first, or the build stops:
+`magick photo.jpg -auto-orient -resize "1600x1600>" -strip blog/pictures/photo.jpg`
+
+To change a post, edit the file, but keep its name. To take one down, replace its text with a sentence
+that says so, so that links to it still lead somewhere.
 
 ## Run it
 
@@ -23,6 +58,7 @@ These need more tools. GitHub runs them too.
 npm run languages   # Python, PHP, Java and C# against the same examples
 sh print.sh         # Chrome prints the CV as a PDF and the picture for shared links
 npm run links       # is every outside link still there?
+npm run kept        # is every address that is live now still in dist/? Run print.sh first
 ```
 
 Every build empties `dist/`, so on your own machine the PDF link works only after `sh print.sh`.
@@ -32,7 +68,9 @@ Every build empties `dist/`, so on your own machine the PDF link works only afte
 | To change | Open |
 | --- | --- |
 | Anything the CV says about me | `site/facts.ts`, once, for the page and the PDF |
-| The words and order of the pages | `site/pages.ts` |
+| A blog post | its file in `blog/` |
+| The words and order of the other pages | `site/pages.ts` |
+| What a post can contain | `site/markdown.ts` |
 | The look | `site/style.css` |
 | What the clock can do wrong | `site/clock.ts` |
 | The time card rule | `rule/examples.txt` first, then every program in `rule/` until they agree |

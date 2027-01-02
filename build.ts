@@ -3,10 +3,12 @@
  * Run it with `npm run build`. It needs Node and nothing else, and it empties dist/ first. The PDF of
  * the CV and the picture for shared links are printed from the result by print.sh.
  */
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { dirname, join } from 'node:path'
-import { clock, cv, missing, moved, social, type Program } from './site/pages.ts'
+import { privatePlaceIn, readPosts } from './site/blog.ts'
+import { SITE } from './site/facts.ts'
+import { blog, clock, cv, feed, missing, moved, PDF, post, social, type Program } from './site/pages.ts'
 
 const OUT = join(import.meta.dirname, 'dist')
 const here = (path: string) => join(import.meta.dirname, path)
@@ -30,13 +32,28 @@ for (const script of SCRIPTS) {
 const programs: Program[] = Object.entries(PROGRAMS).map(([language, file]) => ({ language, file, source: read(`rule/${file}`) }))
 const examples = programs[0].source.match(/^# .+\n(?=in|out)/gm)!.length
 
+const posts = readPosts(here('blog'))
+posts.forEach((each, i) => write(`${each.path}index.html`, post(each, posts[i + 1], posts[i - 1])))
+write('blog/index.html', blog(posts))
+write('blog/feed.xml', feed(posts))
+for (const name of readdirSync(here('blog/pictures')).filter(name => /\.(jpe?g|png|webp)$/.test(name))) {
+  const picture = readFileSync(here(`blog/pictures/${name}`))
+  if (privatePlaceIn(picture)) throw new Error(`blog/pictures/${name} has hidden notes from the camera, maybe where it was taken. README.md says how to remove them.`)
+  write(`blog/pictures/${name}`, picture)
+}
+
 write('index.html', cv())
 write('clock/index.html', clock(programs, examples))
 write('cv/index.html', moved())
 write('404.html', missing())
 write('social.html', social())
 
-function write(path: string, text: string): void {
+// The addresses people may save. Search engines read this list, and kept.ts never lets one of them go.
+const addresses = ['', PDF, 'clock/', 'cv/', 'blog/', 'blog/feed.xml', ...posts.map(each => each.path)]
+write('sitemap.txt', addresses.map(path => `${SITE}${path}\n`).join(''))
+write('robots.txt', `Sitemap: ${SITE}sitemap.txt\n`)
+
+function write(path: string, text: string | Buffer): void {
   mkdirSync(dirname(join(OUT, path)), { recursive: true })
   writeFileSync(join(OUT, path), text)
 }

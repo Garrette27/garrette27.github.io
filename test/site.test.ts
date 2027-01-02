@@ -12,7 +12,7 @@ const pages = globSync('**/*.html', { cwd: dist }).map(path => ({ path, text: re
 /** Printed by Chrome after the build, by print.sh. */
 const PRINTED = ['cv/garrette-encomienda-cv.pdf', 'social.png']
 
-test('there are pages to check', () => assert.ok(pages.length >= 4))
+test('there are pages to check', () => assert.ok(pages.length >= 7))
 
 test('text is escaped, markup is not', () => {
   assert.equal(String(html`<p>${'<b> & "quotes"'}${html`<i>${1}</i>`}${[false, null, 'x']}</p>`), '<p>&#60;b&#62; &#38; &#34;quotes&#34;<i>1</i>x</p>')
@@ -48,6 +48,18 @@ test('every link inside the site leads somewhere', () => {
       if (anchor) assert.match(readFileSync(join(dist, file), 'utf8'), new RegExp(` id="${anchor}"`), `${path} links to ${link}`)
     }
   }
+})
+
+test('the list of addresses names files that exist', () => {
+  const site = 'https://garrette27.github.io/'
+  const addresses = readFileSync(join(dist, 'sitemap.txt'), 'utf8').trim().split('\n')
+  for (const address of addresses) {
+    assert.ok(address.startsWith(site), address)
+    const path = address.slice(site.length)
+    const file = path === '' || path.endsWith('/') ? `${path}index.html` : path
+    assert.ok(existsSync(join(dist, file)) || PRINTED.includes(file), address)
+  }
+  for (const { path } of pages.filter(({ path }) => path.startsWith('blog/'))) assert.ok(addresses.includes(site + path.replace('index.html', '')), path)
 })
 
 test('every page has a language, a title, a description and one main heading', () => {

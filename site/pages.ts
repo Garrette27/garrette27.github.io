@@ -1,3 +1,4 @@
+import type { Post } from './blog.ts'
 import { cards, summary } from './cards.ts'
 import { everyMix, playDay, TRUE_MINUTES, type Trouble } from './clock.ts'
 import { education, jobs, lessons, person, projects, SITE, skills, SOURCE, work } from './facts.ts'
@@ -7,9 +8,9 @@ import { workOut } from './own-day.ts'
 /** One program in the rule folder, shown with its comments dimmed. */
 export type Program = { language: string; file: string; source: string }
 
-const PDF = 'cv/garrette-encomienda-cv.pdf'
+export const PDF = 'cv/garrette-encomienda-cv.pdf'
 
-/** The whole site is this page: the CV, for screens and for paper. Chrome prints the PDF from it. */
+/** The first page: the CV, for screens and for paper. Chrome prints the PDF from it. */
 export function cv(): string {
   return page({
     title: `${person.name}, ${person.position}`,
@@ -20,7 +21,7 @@ export function cv(): string {
   <header>
     <h1>${person.name}</h1>
     <p>${person.position} · ${person.place}</p>
-    <p><a href="mailto:${person.email}">${person.email}</a> · ${address(person.github)}<span class="on-paper"> · ${address(SITE)}</span><span class="on-screen"> · <a href="${PDF}">Save as PDF</a></span></p>
+    <p><a href="mailto:${person.email}">${person.email}</a> · ${address(person.github)}<span class="on-paper"> · ${address(SITE)}</span><span class="on-screen"> · <a href="${PDF}">Save as PDF</a> · <a href="blog/">Blog</a></span></p>
   </header>
 
   <div class="column">
@@ -141,6 +142,92 @@ export function clock(programs: Program[], examples: number): string {
 
 const OWN_DAY = 'out 2026-03-02 17:00\nin 2026-03-02 08:00\nin 2026-03-02 13:00\nout 2026-03-02 12:00'
 
+/** The rack at the top of the blog has a slot for each of its first hundred years. */
+const FIRST_YEAR = 2027
+const SLOTS = 100
+
+/** The list of posts, newest first, under the year they were written in. */
+export function blog(posts: Post[]): string {
+  const years = Map.groupBy(posts, post => Number(post.date.slice(0, 4)))
+  const rack = Array.from({ length: SLOTS }, (_, i) => FIRST_YEAR + i)
+  const used = rack.filter(year => years.has(year)).length
+  return page({
+    title: `Blog of ${person.name}`,
+    description: 'Notes on building software, kept in plain text.',
+    path: 'blog/',
+    body: html`
+<header class="top"><a href="../">Back to the CV of ${person.name}</a></header>
+<main class="wrap blog" id="main">
+  <div class="sheet">
+    <h1>Blog</h1>
+    <div class="rack" role="img" aria-label="A rack with a slot for each year from ${FIRST_YEAR} to ${FIRST_YEAR + SLOTS - 1}. ${used} of ${SLOTS} ${used === 1 ? 'has' : 'have'} a card in it.">${rack.map(year => html`<i${years.has(year) && html` class="card"`}></i>`)}</div>
+    <p class="span" aria-hidden="true"><span>${FIRST_YEAR}</span> <span class="label">A slot for each year</span> <span>${FIRST_YEAR + SLOTS - 1}</span></p>
+    ${[...years].map(([year, written]) => html`
+    <section>
+      <h2 class="stamp">${year}</h2>
+      <ul>${written.map(post => html`
+        <li><h3><a href="../${post.path}">${post.title}</a></h3>
+          <p>${post.summary}</p>
+          <p class="label">${day(post.date)}</p></li>`)}
+      </ul>
+    </section>`)}
+    <p>To hear about new posts, put <a href="feed.xml">the feed</a> in a feed reader.</p>
+  </div>
+</main>`,
+  })
+}
+
+/** One post. `older` and `newer` are its neighbours, where there are any. */
+export function post({ title, date, path, summary, body }: Post, older?: Post, newer?: Post): string {
+  return page({
+    title,
+    description: summary,
+    path,
+    body: html`
+<header class="top"><a href="../../">All posts</a></header>
+<main class="wrap blog" id="main">
+  <article class="sheet">
+    <h1>${title}</h1>
+    <p class="label">${person.name}, ${day(date)}</p>
+    <div class="text">
+${body}</div>
+    ${(older || newer) && html`<nav aria-label="Other posts">
+      ${older && html`<p>Older: <a href="../../../${older.path}">${older.title}</a></p>`}
+      ${newer && html`<p>Newer: <a href="../../../${newer.path}">${newer.title}</a></p>`}
+    </nav>`}
+  </article>
+</main>`,
+  })
+}
+
+/** Every post in full, for feed readers. It is in the Atom format, a standard since 2005. */
+export function feed(posts: Post[]): string {
+  const at = (date: string) => `${date}T00:00:00Z`
+  return '<?xml version="1.0" encoding="utf-8"?>\n' + html`<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Blog of ${person.name}</title>
+  <id>${SITE}blog/</id>
+  <link href="${SITE}blog/"/>
+  <link rel="self" href="${SITE}blog/feed.xml"/>
+  <updated>${at(posts[0].date)}</updated>
+  <author><name>${person.name}</name></author>${posts.map(post => html`
+  <entry>
+    <title>${post.title}</title>
+    <id>${SITE}${post.path}</id>
+    <link href="${SITE}${post.path}"/>
+    <published>${at(post.date)}</published>
+    <updated>${at(post.date)}</updated>
+    <content type="html" xml:base="${SITE}${post.path}">${String(post.body)}</content>
+  </entry>`)}
+</feed>
+`
+}
+
+/** 2027-01-02 as a person writes it: 2 January 2027. */
+function day(date: string): Markup {
+  const words = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })
+  return html`<time datetime="${date}">${words}</time>`
+}
+
 /** The picture that appears beside a shared link: 1200 by 630, photographed by print.sh. */
 export function social(): string {
   return page({
@@ -210,6 +297,7 @@ function page({ title, description, path, body, script = false, goTo, root = '..
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:image" content="${SITE}social.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="${root}blog/feed.xml" type="application/atom+xml" title="Blog">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}style.css">

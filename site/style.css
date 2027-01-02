@@ -157,6 +157,36 @@ output { background: var(--tint) }
 .missing h1 { font-size: min(13cqi, 6rem) }
 .missing p { margin-top: 1.25rem }
 
+/* The blog */
+.blog, .top:has(+ .blog) { max-width: 50rem }
+.blog { margin-bottom: 3rem }
+.blog h1 { font-size: clamp(2.25rem, 9cqi, 4rem); padding-right: var(--cut) }
+.blog h1 + .label { margin-top: 1rem }
+.blog section { padding: 0; margin-block: 2rem }
+.blog li h3 { font-size: 1.625rem }
+.blog section ul { margin-top: .75rem }
+.blog section li + li { margin-top: 1.5rem }
+.blog section li p { margin-top: .25rem }
+.rack { display: grid; grid-template-columns: repeat(25, 1fr); gap: .25rem; margin-top: 1.5rem }
+.rack i { height: 1.125rem; border-bottom: 3px solid var(--slot); background: var(--tint) }
+.rack .card { border-color: var(--stamp); background: var(--stamp) }
+.span { display: flex; justify-content: space-between; max-width: none; margin-top: .375rem; color: var(--stamp); font: 600 1.25rem/1 Handjet, monospace }
+.span .label { font-family: Archivo, system-ui, sans-serif }
+.text { margin-top: 2rem; font-size: 1.125rem; line-height: 1.6 }
+.text > * + * { margin-top: 1.125rem }
+.text h2 { margin-top: 2.25rem; font-size: 2rem }
+.text h3 { margin-top: 1.75rem; font-size: 1.375rem }
+.text ul, .text ol { max-width: 64ch; padding-left: 1.5rem }
+.text ul { list-style: '–  ' }
+.text ol { list-style: decimal }
+.text li + li { margin-top: .375rem }
+.text blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 3px solid var(--line) }
+.text code { font: .9375em/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere }
+.text pre { overflow-x: auto; padding: 1rem; background: var(--tint) }
+.text pre code { overflow-wrap: normal }
+.text img { display: block; max-width: 100%; height: auto } /* whole and in its own shape, never cropped */
+.blog nav { margin-top: 2.5rem; padding-top: 1rem; border-top: 2px solid var(--line) }
+
 /* The CV: a card on screen, a plain sheet in print */
 .cv { --cut: 2.5rem; width: min(100% - 1.5rem, 78rem); margin: 1.5rem auto; padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--card); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); font-size: .9375rem; line-height: 1.42 }
 .cv h1, .cv h2 { word-spacing: .14em } /* narrow spaces get lost when software reads the PDF */
@@ -198,7 +228,8 @@ output { background: var(--tint) }
 @media print {
   :root { --card: #fff; --rack: #fff; --line: #8db79a; --print: #1e6b47; --ink: #111; --faded: #444; --stamp: #26208a; color-scheme: light }
   body { background: #fff }
-  .skip, .on-screen { display: none }
+  .skip, .top, .on-screen { display: none }
+  .sheet { padding: 0; clip-path: none }
   .on-paper { display: inline }
   .cv { display: block; width: auto; margin: 0; padding: 0; clip-path: none; font-size: 9pt; line-height: 1.28; word-spacing: .1em } /* wider, for the same reason as in .cv h1 */
   .cv h1 { font-size: 24pt }

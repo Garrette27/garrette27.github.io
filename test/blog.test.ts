@@ -17,6 +17,7 @@ test('every kind of writing comes out as the right markup', () => {
     ['1. one\n2. two', '<ol><li>one</li><li>two</li></ol>'],
     ['> said\n> twice', '<blockquote><p>said\ntwice</p></blockquote>'],
     ['```\n**a** < b\n\n- c\n```', '<pre tabindex="0"><code>**a** &#60; b\n\n- c</code></pre>'],
+    ['```\nspaces after the end\n```  ', '<pre tabindex="0"><code>spaces after the end</code></pre>'],
     ['![A red door](pictures/door.jpg)', '<p><img src="pictures/door.jpg" alt="A red door"></p>'],
     ['**bold *both*** and `a*b*c`', '<p><strong>bold <em>both</em></strong> and <code>a*b*c</code></p>'],
     ['[a **b**](https://x.ph/a_(b))', '<p><a href="https://x.ph/a_(b)">a <strong>b</strong></a></p>'],

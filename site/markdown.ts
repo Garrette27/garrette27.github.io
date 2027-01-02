@@ -20,7 +20,7 @@ export function markdown(text: string, resolve: (address: string) => string): Ma
     if (lines[first].trim() === '') continue
     const fenced = lines[first].startsWith('```')
     let end = first + 1
-    while (end < lines.length && (fenced ? lines[end] !== '```' : lines[end].trim() !== '')) end++
+    while (end < lines.length && (fenced ? lines[end].trimEnd() !== '```' : lines[end].trim() !== '')) end++
     const refuse = (offset: number, reason: string): never => { throw new Error(`line ${first + offset + 1}: ${reason}`) }
     if (fenced && end === lines.length) refuse(0, 'this code never ends. Close it with ```')
     blocks.push(fenced

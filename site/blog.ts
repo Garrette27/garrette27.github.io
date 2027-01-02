@@ -21,7 +21,8 @@ export function readPosts(folder: string): Post[] {
   const names = readdirSync(folder).filter(name => name.endsWith('.md')).sort().reverse()
   const posts = names.map(name => {
     try {
-      return readPost(name, readFileSync(join(folder, name), 'utf8'))
+      // Notepad can start a file with an invisible mark, which would hide the # of the title.
+      return readPost(name, readFileSync(join(folder, name), 'utf8').replace(/^\uFEFF/, ''))
     } catch (error) {
       throw new Error(`blog/${name}: ${(error as Error).message}`)
     }

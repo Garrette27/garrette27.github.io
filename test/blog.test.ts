@@ -60,6 +60,12 @@ test('a post is one file, and everything else is worked out from it', () => {
   assert.match(posts[0].body.text, /src="\.\.\/\.\.\/pictures\/door\.jpg"/)
 })
 
+test('a post saved by Notepad on Windows is read like any other', () => {
+  const [post] = postsFrom({ '2027-01-02-notepad.md': '\uFEFF# From Notepad\r\n\r\nWords.\r\n' })
+  assert.equal(post.title, 'From Notepad')
+  assert.equal(post.summary, 'Words.')
+})
+
 test('a post that would get no address, or the address of another, stops the build', () => {
   const text = '# T\n\nWords.'
   assert.throws(() => postsFrom({ 'hello.md': text }), /hello\.md/)

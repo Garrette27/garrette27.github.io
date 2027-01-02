@@ -231,7 +231,7 @@ output { background: var(--tint) }
   .skip, .top, .on-screen { display: none }
   .sheet { padding: 0; clip-path: none }
   .on-paper { display: inline }
-  .cv { display: block; width: auto; margin: 0; padding: 0; clip-path: none; font-size: 9pt; line-height: 1.28; word-spacing: .1em } /* wider, for the same reason as in .cv h1 */
+  .cv { display: block; width: auto; margin: 0; padding: 0; clip-path: none; font-size: 9pt; line-height: 1.22; word-spacing: .1em } /* wider, for the same reason as in .cv h1 */
   .cv h1 { font-size: 24pt }
   .cv h2 { margin-top: 7pt; padding-bottom: 1pt; border-width: 1pt; font-size: 12.5pt; break-after: avoid }
   .cv h3, .cv h4 { font-size: 9.5pt; break-after: avoid }
@@ -239,7 +239,7 @@ output { background: var(--tint) }
   .cv h3 { grid-template-columns: 1fr auto; margin-top: 4pt } .cv h4 { margin-top: 3pt }
   .cv .when { color: inherit; font: inherit; font-weight: 400; text-transform: none }
   .cv header p { margin-top: 1pt; font-size: 9.5pt }
-  .cv .projects li { margin-top: 2pt }
+  .cv .projects li { margin-top: 1.5pt }
   .cv .projects a { display: inline-block; font-weight: 400 } /* an address broken over two lines cannot be copied */
   .cv dl div { grid-template-columns: 11rem 1fr; margin-top: 2pt } .cv .skills div { grid-template-columns: 5.5rem 1fr }
   .cv li, .cv section > p { break-inside: avoid }
